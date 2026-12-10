@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026학년도 제1차 앵커위원회 심의 의견서</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --text-main: #111827;
+      --text-sub: #374151;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 17px;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 14px 60px;
+    }
+
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    .doc-header {
+      background: var(--bg-card);
+      border-top: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .doc-title {
+      margin: 0 0 16px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text-main);
+    }
+
+    .notice-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .notice-box p { margin: 0 0 10px; }
+    .notice-box p:last-child { margin-bottom: 0; }
+
+    .meta-info {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #93c5fd;
+      font-size: 15px;
+      color: var(--text-sub);
+    }
+
+    .meta-info strong { color: var(--primary); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .doc-title { font-size: 21px; }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .required-mark { color: var(--danger); margin-left: 3px; }
+
+    .text-input, .textarea-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 18px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+
+    .text-input:focus, .textarea-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fafcff;
+    }
+
+    .textarea-input { min-height: 100px; resize: vertical; line-height: 1.5; }
+
+    .question-block {
+      padding: 18px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .question-block:first-of-type { padding-top: 4px; }
+    .question-block:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: var(--text-main);
+    }
+
+    .scale-group {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .scale-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .scale-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 76px;
+      padding: 10px 4px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .scale-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+
+    .scale-desc {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      line-height: 1.25;
+    }
+
+    .scale-option input[type="radio"]:checked + .scale-label {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 3px 8px rgba(30, 58, 138, 0.28);
+    }
+
+    .scale-option input[type="radio"]:checked + .scale-label .scale-num,
+    .scale-option input[type="radio"]:checked + .scale-label .scale-desc {
+      color: #ffffff;
+    }
+
+    .sig-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sig-guide { font-size: 16px; color: var(--text-sub); margin: 0; }
+
+    .sig-btn {
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .sig-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .sig-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .sig-placeholder {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #94a3b8;
+      font-size: 17px;
+      font-weight: 600;
+      pointer-events: none;
+      text-align: center;
+      width: 90%;
+    }
+
+    .sig-signer-line {
+      margin-top: 12px;
+      text-align: right;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 18px 20px;
+      font-size: 19px;
+      font-weight: 800;
+      font-family: inherit;
+      border-radius: 12px;
+      cursor: pointer;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+      margin-top: 10px;
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .error-highlight {
+      border: 2px solid var(--danger) !important;
+      background-color: #fef2f2 !important;
+      border-radius: 10px;
+      padding: 12px !important;
+    }
+
+    .complete-card { text-align: center; padding: 48px 24px; }
+
+    .check-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 42px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .complete-title { font-size: 25px; font-weight: 800; margin: 0 0 12px; }
+    .complete-desc { font-size: 18px; color: var(--text-sub); margin: 0 0 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form id="surveyForm" novalidate>
+      <section id="pageMain" class="page-section active">
+        <div class="doc-header">
+          <h1 class="doc-title">【붙임2】 2026학년도 제1차 앵커위원회 심의 의견서</h1>
+          <div class="notice-box">
+            <p>안녕하십니까. <strong>중앙대학교 기획처 기획팀</strong>입니다.</p>
+            <p>앵커사업 운영에 관한 주요 사항을 심의하고 사업성과를 모니터링하기 위해서 앵커위원회를 개최합니다.</p>
+            <p>2026학년도 제1차 앵커위원회 회의자료를 검토한 후 <strong>2026년 12월 14일(월)</strong>까지 심의 의견을 제출하여 주시기 바랍니다.</p>
+            <div class="meta-info">
+              <div><strong>심의 기간:</strong> 2026. 12. 11.(금) ~ 12. 15.(화)</div>
+              <div><strong>문의처:</strong> 기획처 기획팀 김용환 (02-820-6005, kyh0412@cau.ac.kr)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">앵커위원회 위원 정보</h2>
+          <div class="form-grid">
+            <div class="input-group" id="wrap_affiliation">
+              <label for="affiliation">소속 / 직위<span class="required-mark">*</span></label>
+              <input type="text" id="affiliation" class="text-input" placeholder="예: 중앙대학교 기획처 / 교수" required />
+            </div>
+            <div class="input-group" id="wrap_name">
+              <label for="name">성명<span class="required-mark">*</span></label>
+              <input type="text" id="name" class="text-input" placeholder="성명을 입력해 주세요" required />
+            </div>
+          </div>
+        </div>
+
+        <div id="questionsContainer"></div>
+
+        <div class="card" id="wrap_sig">
+          <h2 class="card-title">앵커위원회 위원 서명<span class="required-mark">*</span></h2>
+          <div class="sig-header">
+            <p class="sig-guide">아래 네모 칸 안에 <strong>터치(모바일)</strong> 또는 <strong>마우스(PC)</strong>로 서명해 주세요.</p>
+            <button type="button" class="sig-btn" onclick="sigPad.clear()">지우고 다시 쓰기</button>
+          </div>
+          <div class="sig-canvas-wrap">
+            <canvas id="sigCanvas" class="sig-canvas"></canvas>
+            <div id="sigPlaceholder" class="sig-placeholder">여기에 서명해 주세요</div>
+          </div>
+          <div class="sig-signer-line">위원 성명 : <span id="sigNameDisplay">(미입력)</span> (서명)</div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-primary">심의 의견서 제출하기</button>
+      </section>
+
+      <section id="pageComplete" class="page-section">
+        <div class="card complete-card">
+          <div class="check-circle">✓</div>
+          <h2 class="complete-title">심의 의견서 제출이 완료되었습니다</h2>
+          <p class="complete-desc">
+            바쁘신 와중에 소중한 심의 의견을 남겨주셔서 깊이 감사드립니다.<br />
+            제출하신 내용은 중앙대학교 기획처 기획팀에 안전하게 접수되었습니다.
+          </p>
+          <div class="notice-box" style="text-align: left;">
+            <div><strong>위원회:</strong> 2026학년도 제1차 앵커위원회</div>
+            <div><strong>제출 위원:</strong> <span id="doneName"></span></div>
+            <div><strong>접수 일시:</strong> <span id="doneTime"></span></div>
+            <div><strong>문의처:</strong> 기획처 기획팀 김용환 (02-820-6005, kyh0412@cau.ac.kr)</div>
+          </div>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://hewufmaynqmicbhvxdgi.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_hm9ZRVw_0J-lUQCtcPpwbg_gufI4g5V';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const SCALE_OPTIONS = [
+      { value: 1, num: '①', label: '매우<br>아니다' },
+      { value: 2, num: '②', label: '아니다' },
+      { value: 3, num: '③', label: '보통' },
+      { value: 4, num: '④', label: '그렇다' },
+      { value: 5, num: '⑤', label: '매우<br>그렇다' }
+    ];
+
+    const PROJECTS = [
+      { key: 's1', prefix: '서울앵커', title: 'I. 서울특별시 지역성장 인재양성체계(앵커)' },
+      { key: 's2', prefix: '경기앵커', title: 'II. 경기도 지역성장 인재양성체계(앵커)' }
+    ];
+
+    const QUESTIONS = [
+      { suffix: '1_사업목적',   text: '1. 사업 목적에 맞는 사업을 시행하고 있는가?' },
+      { suffix: '2_예산집행',   text: '2. 예산 집행이 적절하게 이루어지고 있는가?' },
+      { suffix: '3_성과지표',   text: '3. 성과지표 목표가 도전적이고 실효성이 있는가?' },
+      { suffix: '4_연계시너지', text: '4. 사업 간 연계와 시너지가 있는가?' }
+    ];
+
+    document.getElementById('questionsContainer').innerHTML = PROJECTS.map((proj) => {
+      const qHtml = QUESTIONS.map((q, idx) => {
+        const fieldName = `${proj.key}_q${idx + 1}`;
+        const optionsHtml = SCALE_OPTIONS.map((opt) => `
+          <label class="scale-option">
+            <input type="radio" name="${fieldName}" value="${opt.value}" onchange="clearError('block_${fieldName}')" />
+            <div class="scale-label">
+              <span class="scale-num">${opt.num}</span>
+              <span class="scale-desc">${opt.label}</span>
+            </div>
+          </label>
+        `).join('');
+
+        return `
+          <div class="question-block" id="block_${fieldName}">
+            <p class="question-text">${q.text}<span class="required-mark">*</span></p>
+            <div class="scale-group">${optionsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="card">
+          <h2 class="card-title">${proj.title}</h2>
+          ${qHtml}
+          <div class="question-block">
+            <p class="question-text">5. 기타 의견 (있는 경우)</p>
+            <textarea id="${proj.key}_etc" class="textarea-input" placeholder="추가 의견이 있으시면 자유롭게 작성해 주세요."></textarea>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('name').addEventListener('input', (e) => {
+      document.getElementById('sigNameDisplay').textContent = e.target.value.trim() || '(미입력)';
+      clearError('wrap_name');
+    });
+    document.getElementById('affiliation').addEventListener('input', () => clearError('wrap_affiliation'));
+
+    class SignaturePad {
+      constructor(canvasId, placeholderId, wrapId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext('2d');
+        this.placeholder = document.getElementById(placeholderId);
+        this.wrapId = wrapId;
+        this.isDrawing = false;
+        this.hasSigned = false;
+        this.savedDataUrl = null;
+        this.initialized = false;
+        this.lastWidth = 0;
+        this.bindEvents();
+      }
+
+      resize(force = false) {
+        const rect = this.canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        if (!force && this.initialized && Math.abs(rect.width - this.lastWidth) < 2) return;
+
+        const prevData = this.hasSigned ? this.canvas.toDataURL('image/png') : this.savedDataUrl;
+        const dpr = Math.max(window.devicePixelRatio || 1, 1);
+
+        this.canvas.width = Math.round(rect.width * dpr);
+        this.canvas.height = Math.round(rect.height * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        this.ctx.lineCap = 'round';
+        this.ctx.lineJoin = 'round';
+        this.ctx.lineWidth = 3;
+        this.ctx.strokeStyle = '#111827';
+        this.lastWidth = rect.width;
+        this.initialized = true;
+
+        if (prevData) this.loadFromDataURL(prevData);
+      }
+
+      getPoint(e) {
+        const rect = this.canvas.getBoundingClientRect();
+        if (e.touches && e.touches.length > 0) {
+          return { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
+        }
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      startDraw(pos) {
+        if (!this.initialized) this.resize(true);
+        this.isDrawing = true;
+        this.ctx.beginPath();
+        this.ctx.moveTo(pos.x, pos.y);
+        this.ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
+        this.ctx.stroke();
+        this.hasSigned = true;
+        this.placeholder.style.display = 'none';
+        clearError(this.wrapId);
+      }
+
+      moveDraw(pos) {
+        if (!this.isDrawing) return;
+        this.ctx.lineTo(pos.x, pos.y);
+        this.ctx.stroke();
+      }
+
+      endDraw() {
+        if (!this.isDrawing) return;
+        this.isDrawing = false;
+        this.ctx.closePath();
+        this.savedDataUrl = this.canvas.toDataURL('image/png');
+      }
+
+      bindEvents() {
+        this.canvas.addEventListener('touchstart', (e) => {
+          if (e.touches.length > 1) return;
+          if (e.cancelable) e.preventDefault();
+          this.startDraw(this.getPoint(e));
+        }, { passive: false });
+
+        this.canvas.addEventListener('touchmove', (e) => {
+          if (!this.isDrawing) return;
+          if (e.cancelable) e.preventDefault();
+          this.moveDraw(this.getPoint(e));
+        }, { passive: false });
+
+        this.canvas.addEventListener('touchend', (e) => {
+          if (e.cancelable) e.preventDefault();
+          this.endDraw();
+        }, { passive: false });
+
+        this.canvas.addEventListener('touchcancel', () => this.endDraw());
+
+        this.canvas.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          e.preventDefault();
+          this.startDraw(this.getPoint(e));
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!this.isDrawing) return;
+          this.moveDraw(this.getPoint(e));
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (this.isDrawing) this.endDraw();
+        });
+      }
+
+      clear() {
+        const rect = this.canvas.getBoundingClientRect();
+        this.ctx.clearRect(0, 0, rect.width, rect.height);
+        this.hasSigned = false;
+        this.savedDataUrl = null;
+        this.placeholder.style.display = 'block';
+      }
+
+      toDataURL() {
+        return this.hasSigned ? this.canvas.toDataURL('image/png') : '';
+      }
+
+      loadFromDataURL(dataUrl) {
+        if (!dataUrl) return;
+        const img = new Image();
+        img.onload = () => {
+          const rect = this.canvas.getBoundingClientRect();
+          this.ctx.clearRect(0, 0, rect.width, rect.height);
+          this.ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          this.hasSigned = true;
+          this.savedDataUrl = dataUrl;
+          this.placeholder.style.display = 'none';
+          clearError(this.wrapId);
+        };
+        img.src = dataUrl;
+      }
+    }
+
+    const sigPad = new SignaturePad('sigCanvas', 'sigPlaceholder', 'wrap_sig');
+    window.addEventListener('load', () => sigPad.resize(true));
+    window.addEventListener('resize', () => sigPad.resize(false));
+
+    function clearError(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('error-highlight');
+    }
+
+    function scrollToError(id, msg) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('error-highlight');
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      alert(msg);
+    }
+
+    document.getElementById('surveyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const affiliation = document.getElementById('affiliation').value.trim();
+      const name = document.getElementById('name').value.trim();
+
+      if (!affiliation) { scrollToError('wrap_affiliation', '소속 / 직위를 입력해 주세요.'); return; }
+      if (!name) { scrollToError('wrap_name', '위원 성명을 입력해 주세요.'); return; }
+
+      const payload = {
+        '소속_직위': affiliation,
+        '성명': name,
+        '서명': sigPad.toDataURL()
+      };
+
+      for (const proj of PROJECTS) {
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const fieldName = `${proj.key}_q${i + 1}`;
+          const checked = document.querySelector(`input[name="${fieldName}"]:checked`);
+          if (!checked) {
+            scrollToError(`block_${fieldName}`, `[${proj.title}] ${i + 1}번 문항을 선택해 주세요.`);
+            return;
+          }
+          payload[`${proj.prefix}_${QUESTIONS[i].suffix}`] = Number(checked.value);
+        }
+        payload[`${proj.prefix}_5_기타의견`] = document.getElementById(`${proj.key}_etc`).value.trim();
+      }
+
+      if (!sigPad.hasSigned) { scrollToError('wrap_sig', '하단 서명란에 서명해 주세요.'); return; }
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '제출하는 중...';
+
+      try {
+        const { error } = await supabaseClient.from('anchor_surveys').insert([payload]);
+        if (error) throw error;
+
+        document.getElementById('pageMain').classList.remove('active');
+        document.getElementById('pageComplete').classList.add('active');
+        document.getElementById('doneName').textContent = `${affiliation} / ${name}`;
+        document.getElementById('doneTime').textContent = new Date().toLocaleString('ko-KR');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error(err);
+        alert('제출 중 오류가 발생했습니다.\n(' + err.message + ')');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '심의 의견서 제출하기';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>2026학년도 제1차 대학혁신·앵커위원회 심의 의견서</title>
+  <title>2026학년도 제1차 대학혁신위원회 심의 의견서</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --primary: #1e3a8a;       /* 신뢰감 있는 대학 네이비 */
+      --primary: #1e3a8a;
       --primary-light: #eff6ff;
       --primary-border: #bfdbfe;
-      --text-main: #111827;     /* 고대비 진한 검정 */
+      --text-main: #111827;
       --text-sub: #374151;
       --bg-page: #f1f5f9;
       --bg-card: #ffffff;
@@ -19,10 +19,7 @@
       --danger: #dc2626;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -35,65 +32,15 @@
       word-break: keep-all;
     }
 
-    /* 상단 고정 진행바 */
-    .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: #ffffff;
-      border-bottom: 2px solid #e2e8f0;
-      padding: 12px 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    }
-
-    .top-bar-inner {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .step-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #64748b;
-    }
-
-    .step-labels .active {
-      color: var(--primary);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      transition: width 0.3s ease;
-    }
-
-    /* 메인 컨테이너 */
     .container {
       max-width: 720px;
       margin: 0 auto;
       padding: 20px 14px 60px;
     }
 
-    .page-section {
-      display: none;
-    }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
 
-    .page-section.active {
-      display: block;
-    }
-
-    /* 헤더 카드 */
     .doc-header {
       background: var(--bg-card);
       border-top: 6px solid var(--primary);
@@ -101,17 +48,6 @@
       padding: 24px 20px;
       margin-bottom: 20px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    }
-
-    .page-badge {
-      display: inline-block;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
     }
 
     .doc-title {
@@ -131,13 +67,8 @@
       color: var(--text-main);
     }
 
-    .notice-box p {
-      margin: 0 0 10px;
-    }
-
-    .notice-box p:last-child {
-      margin-bottom: 0;
-    }
+    .notice-box p { margin: 0 0 10px; }
+    .notice-box p:last-child { margin-bottom: 0; }
 
     .meta-info {
       margin-top: 14px;
@@ -147,11 +78,8 @@
       color: var(--text-sub);
     }
 
-    .meta-info strong {
-      color: var(--primary);
-    }
+    .meta-info strong { color: var(--primary); }
 
-    /* 일반 카드 */
     .card {
       background: var(--bg-card);
       border: 1px solid #e2e8f0;
@@ -170,7 +98,6 @@
       color: var(--primary);
     }
 
-    /* 기본 정보 입력 */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -178,12 +105,8 @@
     }
 
     @media (max-width: 540px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .doc-title {
-        font-size: 21px;
-      }
+      .form-grid { grid-template-columns: 1fr; }
+      .doc-title { font-size: 21px; }
     }
 
     .input-group label {
@@ -194,13 +117,9 @@
       color: var(--text-main);
     }
 
-    .required-mark {
-      color: var(--danger);
-      margin-left: 3px;
-    }
+    .required-mark { color: var(--danger); margin-left: 3px; }
 
-    .text-input,
-    .textarea-input {
+    .text-input, .textarea-input {
       width: 100%;
       padding: 14px 16px;
       font-size: 18px;
@@ -213,33 +132,21 @@
       -webkit-appearance: none;
     }
 
-    .text-input:focus,
-    .textarea-input:focus {
+    .text-input:focus, .textarea-input:focus {
       outline: none;
       border-color: var(--primary);
       background: #fafcff;
     }
 
-    .textarea-input {
-      min-height: 100px;
-      resize: vertical;
-      line-height: 1.5;
-    }
+    .textarea-input { min-height: 100px; resize: vertical; line-height: 1.5; }
 
-    /* 문항 블록 */
     .question-block {
       padding: 18px 0;
       border-bottom: 1px solid #e2e8f0;
     }
 
-    .question-block:first-of-type {
-      padding-top: 4px;
-    }
-
-    .question-block:last-of-type {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    .question-block:first-of-type { padding-top: 4px; }
+    .question-block:last-of-type { border-bottom: none; padding-bottom: 0; }
 
     .question-text {
       font-size: 18px;
@@ -248,7 +155,6 @@
       color: var(--text-main);
     }
 
-    /* 5점 척도 버튼 그룹 (큰 터치 영역) */
     .scale-group {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -305,7 +211,6 @@
       color: #ffffff;
     }
 
-    /* 서명 패드 (iOS 터치 최적화) */
     .sig-header {
       display: flex;
       flex-wrap: wrap;
@@ -315,17 +220,7 @@
       margin-bottom: 12px;
     }
 
-    .sig-guide {
-      font-size: 16px;
-      color: var(--text-sub);
-      margin: 0;
-    }
-
-    .sig-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .sig-guide { font-size: 16px; color: var(--text-sub); margin: 0; }
 
     .sig-btn {
       padding: 8px 14px;
@@ -337,12 +232,6 @@
       border: 1.5px solid var(--border);
       background: #ffffff;
       color: var(--text-main);
-    }
-
-    .sig-btn.copy-btn {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-light);
     }
 
     .sig-canvas-wrap {
@@ -391,16 +280,8 @@
       color: var(--text-main);
     }
 
-    /* 하단 버튼 */
-    .nav-buttons {
-      display: flex;
-      gap: 12px;
-      margin-top: 26px;
-    }
-
-    .btn-primary,
-    .btn-secondary {
-      flex: 1;
+    .btn-primary {
+      width: 100%;
       padding: 18px 20px;
       font-size: 19px;
       font-weight: 800;
@@ -408,13 +289,10 @@
       border-radius: 12px;
       cursor: pointer;
       border: none;
-      transition: opacity 0.2s, transform 0.1s;
-    }
-
-    .btn-primary {
       background: var(--primary);
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+      margin-top: 10px;
     }
 
     .btn-primary:disabled {
@@ -423,18 +301,6 @@
       box-shadow: none;
     }
 
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text-main);
-      flex: 0.55;
-    }
-
-    .btn-primary:active,
-    .btn-secondary:active {
-      transform: scale(0.99);
-    }
-
-    /* 누락 항목 강조 */
     .error-highlight {
       border: 2px solid var(--danger) !important;
       background-color: #fef2f2 !important;
@@ -442,11 +308,7 @@
       padding: 12px !important;
     }
 
-    /* 완료 화면 */
-    .complete-card {
-      text-align: center;
-      padding: 48px 24px;
-    }
+    .complete-card { text-align: center; padding: 48px 24px; }
 
     .check-circle {
       width: 76px;
@@ -462,42 +324,15 @@
       margin: 0 auto 20px;
     }
 
-    .complete-title {
-      font-size: 25px;
-      font-weight: 800;
-      margin: 0 0 12px;
-      color: var(--text-main);
-    }
-
-    .complete-desc {
-      font-size: 18px;
-      color: var(--text-sub);
-      margin: 0 0 24px;
-    }
+    .complete-title { font-size: 25px; font-weight: 800; margin: 0 0 12px; }
+    .complete-desc { font-size: 18px; color: var(--text-sub); margin: 0 0 24px; }
   </style>
 </head>
 <body>
-
-  <!-- 상단 진행 표시 -->
-  <div class="top-bar" id="topBar">
-    <div class="top-bar-inner">
-      <div class="step-labels">
-        <span id="stepLabel1" class="active">1단계. 대학혁신위원회</span>
-        <span id="stepLabel2">2단계. 앵커위원회</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill" style="width: 50%;"></div>
-      </div>
-    </div>
-  </div>
-
   <div class="container">
     <form id="surveyForm" novalidate>
-
-      <!-- ================= 1페이지: 대학혁신위원회 ================= -->
-      <section id="page1" class="page-section active">
+      <section id="pageMain" class="page-section active">
         <div class="doc-header">
-          <span class="page-badge">1 / 2 페이지</span>
           <h1 class="doc-title">2026학년도 제1차 대학혁신위원회 심의 의견서</h1>
           <div class="notice-box">
             <p>안녕하십니까. <strong>중앙대학교 기획처 기획팀</strong>입니다.</p>
@@ -510,103 +345,38 @@
           </div>
         </div>
 
-        <!-- 위원 정보 -->
         <div class="card">
           <h2 class="card-title">대학혁신위원회 위원 정보</h2>
           <div class="form-grid">
-            <div class="input-group" id="wrap_p1_affiliation">
-              <label for="p1_affiliation">소속 / 직위<span class="required-mark">*</span></label>
-              <input type="text" id="p1_affiliation" class="text-input" placeholder="예: 중앙대학교 기획처 / 교수" required />
+            <div class="input-group" id="wrap_affiliation">
+              <label for="affiliation">소속 / 직위<span class="required-mark">*</span></label>
+              <input type="text" id="affiliation" class="text-input" placeholder="예: 중앙대학교 기획처 / 교수" required />
             </div>
-            <div class="input-group" id="wrap_p1_name">
-              <label for="p1_name">성명<span class="required-mark">*</span></label>
-              <input type="text" id="p1_name" class="text-input" placeholder="성명을 입력해 주세요" required />
+            <div class="input-group" id="wrap_name">
+              <label for="name">성명<span class="required-mark">*</span></label>
+              <input type="text" id="name" class="text-input" placeholder="성명을 입력해 주세요" required />
             </div>
           </div>
         </div>
 
-        <!-- 1페이지 6개 사업 문항 자동 렌더링 영역 -->
-        <div id="page1Questions"></div>
+        <div id="questionsContainer"></div>
 
-        <!-- 1페이지 서명란 -->
-        <div class="card" id="wrap_p1_sig">
+        <div class="card" id="wrap_sig">
           <h2 class="card-title">대학혁신위원회 위원 서명<span class="required-mark">*</span></h2>
           <div class="sig-header">
-            <p class="sig-guide">아래 네모 칸 안에 <strong>손가락(모바일)</strong> 또는 <strong>마우스(PC)</strong>로 서명해 주세요.</p>
-            <div class="sig-actions">
-              <button type="button" class="sig-btn" onclick="sigPad1.clear()">지우고 다시 쓰기</button>
-            </div>
+            <p class="sig-guide">아래 네모 칸 안에 <strong>터치(모바일)</strong> 또는 <strong>마우스(PC)</strong>로 서명해 주세요.</p>
+            <button type="button" class="sig-btn" onclick="sigPad.clear()">지우고 다시 쓰기</button>
           </div>
           <div class="sig-canvas-wrap">
-            <canvas id="sigCanvas1" class="sig-canvas"></canvas>
-            <div id="sigPlaceholder1" class="sig-placeholder">여기에 서명해 주세요</div>
+            <canvas id="sigCanvas" class="sig-canvas"></canvas>
+            <div id="sigPlaceholder" class="sig-placeholder">여기에 서명해 주세요</div>
           </div>
-          <div class="sig-signer-line">위원 성명 : <span id="sigNameDisplay1">(미입력)</span> (서명)</div>
+          <div class="sig-signer-line">위원 성명 : <span id="sigNameDisplay">(미입력)</span> (서명)</div>
         </div>
 
-        <div class="nav-buttons">
-          <button type="button" class="btn-primary" onclick="goToPage2()">다음 페이지 (앵커위원회) →</button>
-        </div>
+        <button type="submit" id="submitBtn" class="btn-primary">심의 의견서 제출하기</button>
       </section>
 
-      <!-- ================= 2페이지: 앵커위원회 ================= -->
-      <section id="page2" class="page-section">
-        <div class="doc-header">
-          <span class="page-badge">2 / 2 페이지</span>
-          <h1 class="doc-title">【붙임2】 2026학년도 제1차 앵커위원회 심의 의견서</h1>
-          <div class="notice-box">
-            <p>안녕하십니까. <strong>중앙대학교 기획처 기획팀</strong>입니다.</p>
-            <p>앵커사업 운영에 관한 주요 사항을 심의하고 사업성과를 모니터링하기 위해서 앵커위원회를 개최합니다.</p>
-            <p>2026학년도 제1차 앵커위원회 회의자료를 검토한 후 <strong>2026년 12월 14일(월)</strong>까지 심의 의견을 제출하여 주시기 바랍니다.</p>
-            <div class="meta-info">
-              <div><strong>심의 기간:</strong> 2026. 12. 11.(금) ~ 12. 15.(화)</div>
-              <div><strong>문의처:</strong> 기획처 기획팀 김용환 (02-820-6005, kyh0412@cau.ac.kr)</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2페이지 위원 정보 (1페이지 값 자동 연동) -->
-        <div class="card">
-          <h2 class="card-title">앵커위원회 위원 정보</h2>
-          <div class="form-grid">
-            <div class="input-group" id="wrap_p2_affiliation">
-              <label for="p2_affiliation">소속 / 직위<span class="required-mark">*</span></label>
-              <input type="text" id="p2_affiliation" class="text-input" placeholder="예: 중앙대학교 기획처 / 교수" required />
-            </div>
-            <div class="input-group" id="wrap_p2_name">
-              <label for="p2_name">성명<span class="required-mark">*</span></label>
-              <input type="text" id="p2_name" class="text-input" placeholder="성명을 입력해 주세요" required />
-            </div>
-          </div>
-        </div>
-
-        <!-- 2페이지 2개 사업 문항 자동 렌더링 영역 -->
-        <div id="page2Questions"></div>
-
-        <!-- 2페이지 서명란 -->
-        <div class="card" id="wrap_p2_sig">
-          <h2 class="card-title">앵커위원회 위원 서명<span class="required-mark">*</span></h2>
-          <div class="sig-header">
-            <p class="sig-guide">아래 네모 칸에 서명하시거나, 1페이지 서명을 그대로 불러올 수 있습니다.</p>
-            <div class="sig-actions">
-              <button type="button" class="sig-btn copy-btn" onclick="copySignatureFromPage1()">1페이지 서명 그대로 쓰기</button>
-              <button type="button" class="sig-btn" onclick="sigPad2.clear()">지우기</button>
-            </div>
-          </div>
-          <div class="sig-canvas-wrap">
-            <canvas id="sigCanvas2" class="sig-canvas"></canvas>
-            <div id="sigPlaceholder2" class="sig-placeholder">여기에 서명해 주세요</div>
-          </div>
-          <div class="sig-signer-line">위원 성명 : <span id="sigNameDisplay2">(미입력)</span> (서명)</div>
-        </div>
-
-        <div class="nav-buttons">
-          <button type="button" class="btn-secondary" onclick="goToPage1()">← 이전</button>
-          <button type="submit" id="submitBtn" class="btn-primary">심의 의견서 최종 제출</button>
-        </div>
-      </section>
-
-      <!-- ================= 제출 완료 화면 ================= -->
       <section id="pageComplete" class="page-section">
         <div class="card complete-card">
           <div class="check-circle">✓</div>
@@ -616,31 +386,21 @@
             제출하신 내용은 중앙대학교 기획처 기획팀에 안전하게 접수되었습니다.
           </p>
           <div class="notice-box" style="text-align: left;">
+            <div><strong>위원회:</strong> 2026학년도 제1차 대학혁신위원회</div>
             <div><strong>제출 위원:</strong> <span id="doneName"></span></div>
             <div><strong>접수 일시:</strong> <span id="doneTime"></span></div>
             <div><strong>문의처:</strong> 기획처 기획팀 김용환 (02-820-6005, kyh0412@cau.ac.kr)</div>
           </div>
         </div>
       </section>
-
     </form>
   </div>
 
   <script>
-    // =========================================================================
-    // Supabase 연결 설정
-    // =========================================================================
     const SUPABASE_URL = 'https://hewufmaynqmicbhvxdgi.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_hm9ZRVw_0J-lUQCtcPpwbg_gufI4g5V';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let supabaseClient = null;
-    if (SUPABASE_URL !== 'YOUR_SUPABASE_URL' && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY') {
-      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    }
-
-    // =========================================================================
-    // 설문 문항 데이터 정의
-    // =========================================================================
     const SCALE_OPTIONS = [
       { value: 1, num: '①', label: '매우<br>아니다' },
       { value: 2, num: '②', label: '아니다' },
@@ -649,89 +409,61 @@
       { value: 5, num: '⑤', label: '매우<br>그렇다' }
     ];
 
-    const PAGE1_PROJECTS = [
-      { key: 'p1_s1', title: 'I. 대학혁신지원사업' },
-      { key: 'p1_s2', title: 'II. 4단계 BK21 대학혁신사업' },
-      { key: 'p1_s3', title: 'III. 개인정보 보호·활용 전문인력 양성사업' },
-      { key: 'p1_s4', title: 'IV. 융합보안 핵심인재 양성사업' },
-      { key: 'p1_s5', title: 'V. 서울특별시 지역성장 인재양성체계(앵커)' },
-      { key: 'p1_s6', title: 'VI. 경기도 지역성장 인재양성체계(앵커)' }
+    const PROJECTS = [
+      { key: 's1', prefix: '대학혁신', title: 'I. 대학혁신지원사업' },
+      { key: 's2', prefix: 'BK21',     title: 'II. 4단계 BK21 대학혁신사업' },
+      { key: 's3', prefix: '개인정보', title: 'III. 개인정보 보호·활용 전문인력 양성사업' },
+      { key: 's4', prefix: '융합보안', title: 'IV. 융합보안 핵심인재 양성사업' },
+      { key: 's5', prefix: '서울앵커', title: 'V. 서울특별시 지역성장 인재양성체계(앵커)' },
+      { key: 's6', prefix: '경기앵커', title: 'VI. 경기도 지역성장 인재양성체계(앵커)' }
     ];
 
-    const PAGE1_QUESTIONS = [
-      '1. 사업 목적에 맞는 사업을 시행하고 있는가?',
-      '2. 예산 집행이 적절하게 이루어지고 있는가?',
-      '3. 성과지표 목표가 도전적이고 실효성이 있는가?',
-      '4. 다른 재정지원사업과 중복되지 않고 사업간 연계가 이루어지는가?'
+    const QUESTIONS = [
+      { suffix: '1_사업목적', text: '1. 사업 목적에 맞는 사업을 시행하고 있는가?' },
+      { suffix: '2_예산집행', text: '2. 예산 집행이 적절하게 이루어지고 있는가?' },
+      { suffix: '3_성과지표', text: '3. 성과지표 목표가 도전적이고 실효성이 있는가?' },
+      { suffix: '4_중복연계', text: '4. 다른 재정지원사업과 중복되지 않고 사업간 연계가 이루어지는가?' }
     ];
 
-    const PAGE2_PROJECTS = [
-      { key: 'p2_s1', title: 'I. 서울특별시 지역성장 인재양성체계(앵커)' },
-      { key: 'p2_s2', title: 'II. 경기도 지역성장 인재양성체계(앵커)' }
-    ];
-
-    const PAGE2_QUESTIONS = [
-      '1. 사업 목적에 맞는 사업을 시행하고 있는가?',
-      '2. 예산 집행이 적절하게 이루어지고 있는가?',
-      '3. 성과지표 목표가 도전적이고 실효성이 있는가?',
-      '4. 사업 간 연계와 시너지가 있는가?'
-    ];
-
-    // 문항 카드 HTML 생성 함수
-    function renderSectionCards(containerId, projects, questions) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = projects.map((proj) => {
-        const qHtml = questions.map((qText, idx) => {
-          const fieldName = `${proj.key}_q${idx + 1}`;
-          const optionsHtml = SCALE_OPTIONS.map((opt) => `
-            <label class="scale-option">
-              <input type="radio" name="${fieldName}" value="${opt.value}" onchange="clearError('block_${fieldName}')" />
-              <div class="scale-label">
-                <span class="scale-num">${opt.num}</span>
-                <span class="scale-desc">${opt.label}</span>
-              </div>
-            </label>
-          `).join('');
-
-          return `
-            <div class="question-block" id="block_${fieldName}">
-              <p class="question-text">${qText}<span class="required-mark">*</span></p>
-              <div class="scale-group">${optionsHtml}</div>
+    document.getElementById('questionsContainer').innerHTML = PROJECTS.map((proj) => {
+      const qHtml = QUESTIONS.map((q, idx) => {
+        const fieldName = `${proj.key}_q${idx + 1}`;
+        const optionsHtml = SCALE_OPTIONS.map((opt) => `
+          <label class="scale-option">
+            <input type="radio" name="${fieldName}" value="${opt.value}" onchange="clearError('block_${fieldName}')" />
+            <div class="scale-label">
+              <span class="scale-num">${opt.num}</span>
+              <span class="scale-desc">${opt.label}</span>
             </div>
-          `;
-        }).join('');
+          </label>
+        `).join('');
 
         return `
-          <div class="card">
-            <h2 class="card-title">${proj.title}</h2>
-            ${qHtml}
-            <div class="question-block">
-              <p class="question-text">5. 기타 의견 (있는 경우)</p>
-              <textarea id="${proj.key}_etc" class="textarea-input" placeholder="추가 의견이 있으시면 자유롭게 작성해 주세요."></textarea>
-            </div>
+          <div class="question-block" id="block_${fieldName}">
+            <p class="question-text">${q.text}<span class="required-mark">*</span></p>
+            <div class="scale-group">${optionsHtml}</div>
           </div>
         `;
       }).join('');
-    }
 
-    renderSectionCards('page1Questions', PAGE1_PROJECTS, PAGE1_QUESTIONS);
-    renderSectionCards('page2Questions', PAGE2_PROJECTS, PAGE2_QUESTIONS);
+      return `
+        <div class="card">
+          <h2 class="card-title">${proj.title}</h2>
+          ${qHtml}
+          <div class="question-block">
+            <p class="question-text">5. 기타 의견 (있는 경우)</p>
+            <textarea id="${proj.key}_etc" class="textarea-input" placeholder="추가 의견이 있으시면 자유롭게 작성해 주세요."></textarea>
+          </div>
+        </div>
+      `;
+    }).join('');
 
-    // 성명 입력 시 하단 서명란에 실시간 반영
-    document.getElementById('p1_name').addEventListener('input', (e) => {
-      document.getElementById('sigNameDisplay1').textContent = e.target.value.trim() || '(미입력)';
-      clearError('wrap_p1_name');
+    document.getElementById('name').addEventListener('input', (e) => {
+      document.getElementById('sigNameDisplay').textContent = e.target.value.trim() || '(미입력)';
+      clearError('wrap_name');
     });
-    document.getElementById('p1_affiliation').addEventListener('input', () => clearError('wrap_p1_affiliation'));
-    document.getElementById('p2_name').addEventListener('input', (e) => {
-      document.getElementById('sigNameDisplay2').textContent = e.target.value.trim() || '(미입력)';
-      clearError('wrap_p2_name');
-    });
-    document.getElementById('p2_affiliation').addEventListener('input', () => clearError('wrap_p2_affiliation'));
+    document.getElementById('affiliation').addEventListener('input', () => clearError('wrap_affiliation'));
 
-    // =========================================================================
-    // iOS(아이폰) · 안드로이드 · PC 마우스 완벽 호환 서명 패드 클래스
-    // =========================================================================
     class SignaturePad {
       constructor(canvasId, placeholderId, wrapId) {
         this.canvas = document.getElementById(canvasId);
@@ -743,18 +475,13 @@
         this.savedDataUrl = null;
         this.initialized = false;
         this.lastWidth = 0;
-
         this.bindEvents();
       }
 
       resize(force = false) {
         const rect = this.canvas.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) return;
-
-        // 아이폰 스크롤 시 주소창 높이 변화로 인한 불필요한 리사이즈(서명 초기화) 방지
-        if (!force && this.initialized && Math.abs(rect.width - this.lastWidth) < 2) {
-          return;
-        }
+        if (!force && this.initialized && Math.abs(rect.width - this.lastWidth) < 2) return;
 
         const prevData = this.hasSigned ? this.canvas.toDataURL('image/png') : this.savedDataUrl;
         const dpr = Math.max(window.devicePixelRatio || 1, 1);
@@ -769,23 +496,15 @@
         this.lastWidth = rect.width;
         this.initialized = true;
 
-        if (prevData) {
-          this.loadFromDataURL(prevData);
-        }
+        if (prevData) this.loadFromDataURL(prevData);
       }
 
       getPoint(e) {
         const rect = this.canvas.getBoundingClientRect();
         if (e.touches && e.touches.length > 0) {
-          return {
-            x: e.touches[0].clientX - rect.left,
-            y: e.touches[0].clientY - rect.top
-          };
+          return { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
         }
-        return {
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top
-        };
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
       }
 
       startDraw(pos) {
@@ -793,10 +512,8 @@
         this.isDrawing = true;
         this.ctx.beginPath();
         this.ctx.moveTo(pos.x, pos.y);
-        // 점만 찍어도 표시되도록 미세 선 그리기
         this.ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
         this.ctx.stroke();
-
         this.hasSigned = true;
         this.placeholder.style.display = 'none';
         clearError(this.wrapId);
@@ -816,9 +533,8 @@
       }
 
       bindEvents() {
-        // 1) 모바일 터치 이벤트 (아이폰 Safari / 카톡 인앱 브라우저 완벽 대응)
         this.canvas.addEventListener('touchstart', (e) => {
-          if (e.touches.length > 1) return; // 두 손가락 확대 등은 무시
+          if (e.touches.length > 1) return;
           if (e.cancelable) e.preventDefault();
           this.startDraw(this.getPoint(e));
         }, { passive: false });
@@ -834,11 +550,8 @@
           this.endDraw();
         }, { passive: false });
 
-        this.canvas.addEventListener('touchcancel', () => {
-          this.endDraw();
-        });
+        this.canvas.addEventListener('touchcancel', () => this.endDraw());
 
-        // 2) PC 마우스 이벤트
         this.canvas.addEventListener('mousedown', (e) => {
           if (e.button !== 0) return;
           e.preventDefault();
@@ -883,163 +596,72 @@
       }
     }
 
-    const sigPad1 = new SignaturePad('sigCanvas1', 'sigPlaceholder1', 'wrap_p1_sig');
-    const sigPad2 = new SignaturePad('sigCanvas2', 'sigPlaceholder2', 'wrap_p2_sig');
+    const sigPad = new SignaturePad('sigCanvas', 'sigPlaceholder', 'wrap_sig');
+    window.addEventListener('load', () => sigPad.resize(true));
+    window.addEventListener('resize', () => sigPad.resize(false));
 
-    window.addEventListener('load', () => sigPad1.resize(true));
-    window.addEventListener('resize', () => {
-      if (document.getElementById('page1').classList.contains('active')) sigPad1.resize(false);
-      if (document.getElementById('page2').classList.contains('active')) sigPad2.resize(false);
-    });
-
-    function copySignatureFromPage1() {
-      const dataUrl = sigPad1.toDataURL();
-      if (!dataUrl) {
-        alert('1페이지에 작성된 서명이 없습니다.');
-        return;
-      }
-      if (!sigPad2.initialized) sigPad2.resize(true);
-      sigPad2.loadFromDataURL(dataUrl);
-    }
-
-    // =========================================================================
-    // 유효성 검사 및 페이지 이동
-    // =========================================================================
-    function clearError(elementId) {
-      const el = document.getElementById(elementId);
+    function clearError(id) {
+      const el = document.getElementById(id);
       if (el) el.classList.remove('error-highlight');
     }
 
-    function scrollToError(elementId, message) {
-      const el = document.getElementById(elementId);
+    function scrollToError(id, msg) {
+      const el = document.getElementById(id);
       if (el) {
         el.classList.add('error-highlight');
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-      alert(message);
+      alert(msg);
     }
 
-    function validatePage(pageNum) {
-      const affId = pageNum === 1 ? 'p1_affiliation' : 'p2_affiliation';
-      const nameId = pageNum === 1 ? 'p1_name' : 'p2_name';
-      const projects = pageNum === 1 ? PAGE1_PROJECTS : PAGE2_PROJECTS;
-      const sigPad = pageNum === 1 ? sigPad1 : sigPad2;
-      const sigWrapId = pageNum === 1 ? 'wrap_p1_sig' : 'wrap_p2_sig';
-
-      if (!document.getElementById(affId).value.trim()) {
-        scrollToError(`wrap_${affId}`, '소속 / 직위를 입력해 주세요.');
-        return false;
-      }
-      if (!document.getElementById(nameId).value.trim()) {
-        scrollToError(`wrap_${nameId}`, '위원 성명을 입력해 주세요.');
-        return false;
-      }
-
-      for (const proj of projects) {
-        for (let i = 1; i <= 4; i++) {
-          const fieldName = `${proj.key}_q${i}`;
-          const checked = document.querySelector(`input[name="${fieldName}"]:checked`);
-          if (!checked) {
-            scrollToError(`block_${fieldName}`, `[${proj.title}] ${i}번 문항을 선택해 주세요.`);
-            return false;
-          }
-        }
-      }
-
-      if (!sigPad.hasSigned) {
-        scrollToError(sigWrapId, '하단 서명란에 서명해 주세요.');
-        return false;
-      }
-
-      return true;
-    }
-
-    function goToPage2() {
-      if (!validatePage(1)) return;
-
-      // 1페이지 위원 정보를 2페이지에 자동 복사 (아직 비어있을 때)
-      const p2Aff = document.getElementById('p2_affiliation');
-      const p2Name = document.getElementById('p2_name');
-      if (!p2Aff.value.trim()) p2Aff.value = document.getElementById('p1_affiliation').value.trim();
-      if (!p2Name.value.trim()) {
-        p2Name.value = document.getElementById('p1_name').value.trim();
-        document.getElementById('sigNameDisplay2').textContent = p2Name.value || '(미입력)';
-      }
-
-      document.getElementById('page1').classList.remove('active');
-      document.getElementById('page2').classList.add('active');
-      document.getElementById('stepLabel1').classList.remove('active');
-      document.getElementById('stepLabel2').classList.add('active');
-      document.getElementById('progressFill').style.width = '100%';
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(() => sigPad2.resize(true), 80);
-    }
-
-    function goToPage1() {
-      document.getElementById('page2').classList.remove('active');
-      document.getElementById('page1').classList.add('active');
-      document.getElementById('stepLabel2').classList.remove('active');
-      document.getElementById('stepLabel1').classList.add('active');
-      document.getElementById('progressFill').style.width = '50%';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(() => sigPad1.resize(false), 80);
-    }
-
-    // =========================================================================
-    // 최종 제출 (Supabase 저장)
-    // =========================================================================
     document.getElementById('surveyForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!validatePage(2)) return;
 
-      if (!supabaseClient) {
-        alert('Supabase URL과 Anon Key가 아직 설정되지 않았습니다.\nindex.html 코드 내 SUPABASE_URL과 SUPABASE_ANON_KEY를 입력해 주세요.');
-        return;
+      const affiliation = document.getElementById('affiliation').value.trim();
+      const name = document.getElementById('name').value.trim();
+
+      if (!affiliation) { scrollToError('wrap_affiliation', '소속 / 직위를 입력해 주세요.'); return; }
+      if (!name) { scrollToError('wrap_name', '위원 성명을 입력해 주세요.'); return; }
+
+      const payload = {
+        '소속_직위': affiliation,
+        '성명': name,
+        '서명': sigPad.toDataURL()
+      };
+
+      for (const proj of PROJECTS) {
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const fieldName = `${proj.key}_q${i + 1}`;
+          const checked = document.querySelector(`input[name="${fieldName}"]:checked`);
+          if (!checked) {
+            scrollToError(`block_${fieldName}`, `[${proj.title}] ${i + 1}번 문항을 선택해 주세요.`);
+            return;
+          }
+          payload[`${proj.prefix}_${QUESTIONS[i].suffix}`] = Number(checked.value);
+        }
+        payload[`${proj.prefix}_5_기타의견`] = document.getElementById(`${proj.key}_etc`).value.trim();
       }
+
+      if (!sigPad.hasSigned) { scrollToError('wrap_sig', '하단 서명란에 서명해 주세요.'); return; }
 
       const submitBtn = document.getElementById('submitBtn');
       submitBtn.disabled = true;
       submitBtn.textContent = '제출하는 중...';
 
-      const payload = {
-        affiliation: document.getElementById('p1_affiliation').value.trim(),
-        name: document.getElementById('p1_name').value.trim(),
-        p1_signature: sigPad1.toDataURL(),
-        p2_affiliation: document.getElementById('p2_affiliation').value.trim(),
-        p2_name: document.getElementById('p2_name').value.trim(),
-        p2_signature: sigPad2.toDataURL()
-      };
-
-      // 1페이지, 2페이지 응답 수집
-      [...PAGE1_PROJECTS, ...PAGE2_PROJECTS].forEach((proj) => {
-        for (let i = 1; i <= 4; i++) {
-          const fieldName = `${proj.key}_q${i}`;
-          const checked = document.querySelector(`input[name="${fieldName}"]:checked`);
-          payload[fieldName] = checked ? Number(checked.value) : null;
-        }
-        payload[`${proj.key}_etc`] = document.getElementById(`${proj.key}_etc`).value.trim();
-      });
-
       try {
-        const { error } = await supabaseClient
-          .from('committee_surveys')
-          .insert([payload]);
-
+        const { error } = await supabaseClient.from('innovation_surveys').insert([payload]);
         if (error) throw error;
 
-        // 완료 화면 전환
-        document.getElementById('page2').classList.remove('active');
-        document.getElementById('topBar').style.display = 'none';
+        document.getElementById('pageMain').classList.remove('active');
         document.getElementById('pageComplete').classList.add('active');
-        document.getElementById('doneName').textContent = `${payload.affiliation} / ${payload.name}`;
+        document.getElementById('doneName').textContent = `${affiliation} / ${name}`;
         document.getElementById('doneTime').textContent = new Date().toLocaleString('ko-KR');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
         console.error(err);
-        alert('제출 중 오류가 발생했습니다. 네트워크 상태를 확인하거나 잠시 후 다시 시도해 주세요.\n(' + err.message + ')');
+        alert('제출 중 오류가 발생했습니다.\n(' + err.message + ')');
         submitBtn.disabled = false;
-        submitBtn.textContent = '심의 의견서 최종 제출';
+        submitBtn.textContent = '심의 의견서 제출하기';
       }
     });
   </script>
