@@ -14,7 +14,6 @@
       --text-main: #111827;
       --text-sub: #4b5563;
       --bg-page: #f1f5f9;
-      --bg-card: #ffffff;
       --border: #e2e8f0;
       --success: #15803d;
     }
@@ -51,17 +50,8 @@
       text-align: center;
     }
 
-    .login-card h1 {
-      margin: 0 0 8px;
-      font-size: 22px;
-      color: var(--text-main);
-    }
-
-    .login-card p {
-      margin: 0 0 24px;
-      color: var(--text-sub);
-      font-size: 14px;
-    }
+    .login-card h1 { margin: 0 0 8px; font-size: 22px; color: var(--text-main); }
+    .login-card p { margin: 0 0 24px; color: var(--text-sub); font-size: 14px; }
 
     .pw-input {
       width: 100%;
@@ -72,7 +62,6 @@
       margin-bottom: 14px;
       font-family: inherit;
     }
-
     .pw-input:focus { outline: none; border-color: var(--primary); }
 
     /* 상단 헤더 */
@@ -86,7 +75,7 @@
     }
 
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -95,18 +84,8 @@
       gap: 12px;
     }
 
-    .topbar-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 0;
-    }
-
-    .topbar-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .topbar-title { font-size: 20px; font-weight: 800; color: var(--primary); margin: 0; }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .btn {
       padding: 10px 16px;
@@ -120,38 +99,16 @@
       color: var(--text-main);
       transition: all 0.15s;
     }
-
     .btn:hover { background: #f8fafc; }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
+    .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
     .btn-primary:hover { background: #172e6e; }
-
-    .btn-success {
-      background: var(--success);
-      color: #ffffff;
-      border-color: var(--success);
-    }
-
+    .btn-success { background: var(--success); color: #ffffff; border-color: var(--success); }
     .btn-success:hover { background: #166534; }
 
-    /* 메인 영역 */
-    .container {
-      max-width: 1120px;
-      margin: 24px auto 60px;
-      padding: 0 16px;
-    }
+    .container { max-width: 1180px; margin: 24px auto 60px; padding: 0 16px; }
 
     /* 탭 */
-    .tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
 
     .tab-btn {
       flex: 1;
@@ -165,7 +122,6 @@
       color: var(--text-sub);
       cursor: pointer;
     }
-
     .tab-btn.active {
       background: var(--primary);
       color: #ffffff;
@@ -174,45 +130,14 @@
     }
 
     /* 요약 카드 */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 20px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr; } }
 
-    @media (max-width: 640px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-    }
+    .kpi-card { background: #ffffff; border-radius: 12px; padding: 20px; border: 1px solid var(--border); }
+    .kpi-label { font-size: 13px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--primary); }
 
-    .kpi-card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 20px;
-      border: 1px solid var(--border);
-    }
-
-    .kpi-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    /* 섹션 카드 */
-    .card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 22px;
-      border: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
+    .card { background: #ffffff; border-radius: 14px; padding: 22px; border: 1px solid var(--border); margin-bottom: 20px; }
 
     .card-title {
       margin: 0 0 16px;
@@ -223,86 +148,51 @@
       border-bottom: 2px solid #f1f5f9;
     }
 
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .card-title-row .card-title { margin: 0; padding: 0; border: none; }
+
+    .toggle-label { font-size: 14px; color: var(--text-sub); font-weight: 600; cursor: pointer; user-select: none; }
+
     /* 테이블 */
     .table-wrap { overflow-x: auto; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
 
     th, td {
       padding: 12px 10px;
       border-bottom: 1px solid var(--border);
       text-align: center;
       white-space: nowrap;
+      vertical-align: top;
     }
 
-    th {
-      background: #f8fafc;
-      font-weight: 700;
-      color: var(--text-sub);
-    }
-
+    th { background: #f8fafc; font-weight: 700; color: var(--text-sub); }
     td.left { text-align: left; white-space: normal; }
 
-    .score-bar-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .score-bar {
-      width: 70px;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .score-fill {
-      height: 100%;
-      background: var(--primary);
-    }
-
-    .badge-score {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary);
+    /* 사업별 총괄표 */
+    .proj-title {
+      margin: 0 0 10px;
+      font-size: 16px;
       font-weight: 800;
-    }
-
-    /* 기타 의견 박스 */
-    .comment-item {
-      padding: 14px;
-      background: #f8fafc;
-      border-left: 4px solid var(--primary);
-      border-radius: 8px;
-      margin-bottom: 10px;
-    }
-
-    .comment-meta {
-      font-size: 13px;
-      font-weight: 700;
       color: var(--primary);
-      margin-bottom: 4px;
     }
 
-    .comment-text {
-      margin: 0;
-      white-space: pre-wrap;
-      color: var(--text-main);
-    }
+    .overview-table th, .overview-table td { border: 1px solid #cbd5e1; }
+    .overview-table td.opinion { text-align: left; white-space: pre-wrap; min-width: 240px; line-height: 1.55; }
+    .overview-table td.name-cell { white-space: normal; min-width: 110px; }
+    .muted { color: #94a3b8; }
+    .none-opinion { color: #94a3b8; }
 
-    .empty-msg {
-      text-align: center;
-      padding: 32px;
-      color: var(--text-sub);
-    }
+    .empty-msg { text-align: center; padding: 32px; color: var(--text-sub); }
 
     /* 모달 (위원별 상세 의견서) */
     .modal-backdrop {
@@ -314,7 +204,6 @@
       overflow-y: auto;
       padding: 24px 14px;
     }
-
     .modal-backdrop.open { display: block; }
 
     .modal-sheet {
@@ -336,67 +225,24 @@
     }
 
     /* 공문서 인쇄용 레이아웃 */
-    .doc-print-title {
-      text-align: center;
-      font-size: 22px;
-      font-weight: 800;
-      margin: 0 0 20px;
-      letter-spacing: -0.3px;
-    }
+    .doc-print-title { text-align: center; font-size: 22px; font-weight: 800; margin: 0 0 20px; letter-spacing: -0.3px; }
 
-    .doc-meta-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 22px;
-    }
-
+    .doc-meta-table { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
     .doc-meta-table th, .doc-meta-table td {
       border: 1px solid #94a3b8;
       padding: 10px 12px;
       text-align: left;
       white-space: normal;
     }
+    .doc-meta-table th { background: #f1f5f9; width: 110px; text-align: center; }
 
-    .doc-meta-table th {
-      background: #f1f5f9;
-      width: 110px;
-      text-align: center;
-    }
+    .doc-proj-box { border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
+    .doc-proj-header { background: #f8fafc; padding: 10px 14px; font-weight: 800; color: var(--primary); border-bottom: 1px solid #cbd5e1; }
 
-    .doc-proj-box {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      overflow: hidden;
-      page-break-inside: avoid;
-    }
-
-    .doc-proj-header {
-      background: #f8fafc;
-      padding: 10px 14px;
-      font-weight: 800;
-      color: var(--primary);
-      border-bottom: 1px solid #cbd5e1;
-    }
-
-    .doc-q-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 9px 14px;
-      border-bottom: 1px solid #e2e8f0;
-      font-size: 14px;
-    }
-
-    .doc-q-row:last-child { border-bottom: none; }
-
-    .doc-etc-row {
-      padding: 10px 14px;
-      background: #fafafa;
-      font-size: 14px;
-      white-space: pre-wrap;
-    }
+    .doc-q-block { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    .doc-q-block:last-child { border-bottom: none; }
+    .doc-q-text { font-weight: 700; margin-bottom: 4px; }
+    .doc-q-answer { white-space: pre-wrap; color: var(--text-main); }
 
     .doc-sig-box {
       margin-top: 24px;
@@ -408,28 +254,14 @@
       align-items: center;
       page-break-inside: avoid;
     }
-
-    .doc-sig-img {
-      max-height: 85px;
-      max-width: 240px;
-      border-bottom: 1px solid #cbd5e1;
-    }
+    .doc-sig-img { max-height: 85px; max-width: 240px; border-bottom: 1px solid #cbd5e1; }
 
     /* 인쇄(PDF 저장) 시 대시보드 숨기고 공문서만 출력 */
     @media print {
       body { background: #ffffff; }
       #loginView, #dashboardView, .modal-toolbar { display: none !important; }
-      .modal-backdrop {
-        position: static;
-        background: none;
-        padding: 0;
-        overflow: visible;
-      }
-      .modal-sheet {
-        box-shadow: none;
-        padding: 0;
-        max-width: 100%;
-      }
+      .modal-backdrop { position: static; background: none; padding: 0; overflow: visible; }
+      .modal-sheet { box-shadow: none; padding: 0; max-width: 100%; }
     }
   </style>
 </head>
@@ -471,8 +303,8 @@
           <div class="kpi-value" id="kpiCount">0명</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">전체 문항 평균 점수</div>
-          <div class="kpi-value" id="kpiAvg">- / 5.0</div>
+          <div class="kpi-label">작성된 의견 수 ("의견 없음" 제외)</div>
+          <div class="kpi-value" id="kpiOpinions">0건</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">최근 제출 일시</div>
@@ -480,22 +312,19 @@
         </div>
       </div>
 
-      <!-- 사업별 평균 점수 -->
+      <!-- 사업별 의견 총괄표 -->
       <div class="card">
-        <h2 class="card-title">사업별 평균 점수 요약 (5점 만점)</h2>
-        <div class="table-wrap" id="summaryTableWrap"></div>
+        <div class="card-title-row">
+          <h2 class="card-title">사업별 의견 총괄표</h2>
+          <label class="toggle-label"><input type="checkbox" id="hideNoneChk" onchange="renderDashboard()" /> "의견 없음"·빈 칸은 흐리게 보기</label>
+        </div>
+        <div id="overviewWrap"></div>
       </div>
 
       <!-- 제출 위원 목록 -->
       <div class="card">
         <h2 class="card-title">위원별 제출 현황 (상세보기 및 PDF 인쇄)</h2>
         <div class="table-wrap" id="memberTableWrap"></div>
-      </div>
-
-      <!-- 기타 의견 모아보기 -->
-      <div class="card">
-        <h2 class="card-title">기타 의견 모아보기</h2>
-        <div id="commentsWrap"></div>
       </div>
     </main>
   </div>
@@ -516,49 +345,39 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_hm9ZRVw_0J-lUQCtcPpwbg_gufI4g5V';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    // supabase_결과조회_함수.sql 로 만든 함수 이름
+    const RPC_NAME = 'get_opinion_results';
+
     let savedPassword = '';
     let currentTab = 'innovation';
     let currentRows = [];
 
-    const SCORE_TEXT = {
-      1: '① 매우 아니다 (1점)',
-      2: '② 아니다 (2점)',
-      3: '③ 보통 (3점)',
-      4: '④ 그렇다 (4점)',
-      5: '⑤ 매우 그렇다 (5점)'
-    };
+    // 질문 3개 (의견서 입력 화면과 동일한 문구)
+    const QUESTIONS = [
+      { suffix: '1_사업목적및추진내용', short: '1. 사업목적 및 핵심 추진사업 내용', text: '1. 사업목적 및 핵심 추진사업 내용에 대한 심의 의견' },
+      { suffix: '2_성과지표',           short: '2. 성과지표별 현황 및 목표',       text: '2. 사업의 성과지표별 현황 및 목표에 대한 심의 의견' },
+      { suffix: '3_기타의견',           short: '3. 기타 의견',                      text: '3. 사업 관련 기타 심의 의견' }
+    ];
 
     const SURVEY_CONFIG = {
       innovation: {
         title: '2026학년도 제1차 대학혁신위원회 심의 의견서',
         filePrefix: '대학혁신위원회_심의결과',
         projects: [
-          { prefix: '대학혁신', title: 'I. 대학혁신지원사업' },
-          { prefix: 'BK21',     title: 'II. 4단계 BK21 대학혁신사업' },
-          { prefix: '개인정보', title: 'III. 개인정보 보호·활용 전문인력 양성사업' },
-          { prefix: '융합보안', title: 'IV. 융합보안 핵심인재 양성사업' },
-          { prefix: '서울앵커', title: 'V. 서울특별시 지역성장 인재양성체계(앵커)' },
-          { prefix: '경기앵커', title: 'VI. 경기도 지역성장 인재양성체계(앵커)' }
-        ],
-        questions: [
-          { suffix: '1_사업목적', short: '1. 사업목적', text: '1. 사업 목적에 맞는 사업을 시행하고 있는가?' },
-          { suffix: '2_예산집행', short: '2. 예산집행', text: '2. 예산 집행이 적절하게 이루어지고 있는가?' },
-          { suffix: '3_성과지표', short: '3. 성과지표', text: '3. 성과지표 목표가 도전적이고 실효성이 있는가?' },
-          { suffix: '4_중복연계', short: '4. 중복·연계', text: '4. 다른 재정지원사업과 중복되지 않고 사업간 연계가 이루어지는가?' }
+          { prefix: '대학혁신', title: 'Ⅰ. 대학혁신지원사업' },
+          { prefix: 'BK21',     title: 'Ⅱ. 4단계 BK21 대학혁신사업' },
+          { prefix: '개인정보', title: 'Ⅲ. 개인정보 보호·활용 전문인력 양성사업' },
+          { prefix: '융합보안', title: 'Ⅳ. 융합보안 핵심인재 양성사업' },
+          { prefix: '서울앵커', title: 'Ⅴ. 서울특별시 지역성장 인재양성체계(앵커)' },
+          { prefix: '경기앵커', title: 'Ⅵ. 경기도 지역성장 인재양성체계(앵커)' }
         ]
       },
       anchor: {
-        title: '【붙임2】 2026학년도 제1차 앵커위원회 심의 의견서',
+        title: '2026학년도 제1차 앵커위원회 심의 의견서',
         filePrefix: '앵커위원회_심의결과',
         projects: [
-          { prefix: '서울앵커', title: 'I. 서울특별시 지역성장 인재양성체계(앵커)' },
-          { prefix: '경기앵커', title: 'II. 경기도 지역성장 인재양성체계(앵커)' }
-        ],
-        questions: [
-          { suffix: '1_사업목적',   short: '1. 사업목적',   text: '1. 사업 목적에 맞는 사업을 시행하고 있는가?' },
-          { suffix: '2_예산집행',   short: '2. 예산집행',   text: '2. 예산 집행이 적절하게 이루어지고 있는가?' },
-          { suffix: '3_성과지표',   short: '3. 성과지표',   text: '3. 성과지표 목표가 도전적이고 실효성이 있는가?' },
-          { suffix: '4_연계시너지', short: '4. 연계·시너지', text: '4. 사업 간 연계와 시너지가 있는가?' }
+          { prefix: '서울앵커', title: 'Ⅰ. 서울특별시 지역성장 인재양성체계(앵커)' },
+          { prefix: '경기앵커', title: 'Ⅱ. 경기도 지역성장 인재양성체계(앵커)' }
         ]
       }
     };
@@ -579,6 +398,22 @@
       });
     }
 
+    function getText(row, prefix, suffix) {
+      return String(row[`${prefix}_${suffix}`] ?? '').trim();
+    }
+
+    // "의견 없음" 류인지 판단 (비어 있거나 의견 없음/없음/없습니다 등)
+    function isNoOpinion(text) {
+      const t = String(text || '').trim().replace(/[\s.。!]/g, '');
+      return t === '' || /^(의견없음|의견없습니다|없음|없습니다|특이사항없음|해당없음)$/.test(t);
+    }
+
+    async function fetchRows(tab, pw) {
+      const { data, error } = await supabaseClient.rpc(RPC_NAME, { admin_pw: pw, target_table: tab });
+      if (error) throw error;
+      return Array.isArray(data) ? data : [];
+    }
+
     async function login() {
       const pw = document.getElementById('pwInput').value.trim();
       const errEl = document.getElementById('loginError');
@@ -590,12 +425,9 @@
         return;
       }
 
-      const { data, error } = await supabaseClient.rpc('get_survey_results', {
-        admin_pw: pw,
-        target_table: 'innovation'
-      });
-
-      if (error) {
+      try {
+        currentRows = await fetchRows('innovation', pw);
+      } catch (error) {
         errEl.textContent = error.message || '비밀번호가 올바르지 않습니다.';
         errEl.style.display = 'block';
         return;
@@ -605,7 +437,6 @@
       document.getElementById('loginView').style.display = 'none';
       document.getElementById('dashboardView').style.display = 'block';
       currentTab = 'innovation';
-      currentRows = data || [];
       renderDashboard();
     }
 
@@ -617,112 +448,94 @@
     }
 
     async function loadCurrentTab() {
-      const { data, error } = await supabaseClient.rpc('get_survey_results', {
-        admin_pw: savedPassword,
-        target_table: currentTab
-      });
-
-      if (error) {
-        alert('데이터를 불러오는 중 오류가 발생했습니다: ' + error.message);
+      try {
+        currentRows = await fetchRows(currentTab, savedPassword);
+      } catch (error) {
+        alert('데이터를 불러오는 중 오류가 발생했습니다: ' + (error.message || error));
         return;
       }
-      currentRows = data || [];
       renderDashboard();
-    }
-
-    function calcAvg(nums) {
-      const valid = nums.filter((n) => typeof n === 'number' && !isNaN(n));
-      if (!valid.length) return null;
-      return valid.reduce((a, b) => a + b, 0) / valid.length;
     }
 
     function renderDashboard() {
       const cfg = SURVEY_CONFIG[currentTab];
       const rows = currentRows;
+      const dimNone = document.getElementById('hideNoneChk').checked;
 
-      // 1. KPI 계산
+      // 1. KPI
       document.getElementById('kpiCount').textContent = `${rows.length}명`;
       document.getElementById('kpiRecent').textContent = rows.length ? formatDate(rows[0].created_at) : '-';
 
-      const allScores = [];
+      let opinionCount = 0;
       rows.forEach((row) => {
         cfg.projects.forEach((p) => {
-          cfg.questions.forEach((q) => {
-            const val = Number(row[`${p.prefix}_${q.suffix}`]);
-            if (val >= 1 && val <= 5) allScores.push(val);
+          QUESTIONS.forEach((q) => {
+            if (!isNoOpinion(getText(row, p.prefix, q.suffix))) opinionCount++;
           });
         });
       });
-      const totalAvg = calcAvg(allScores);
-      document.getElementById('kpiAvg').textContent = totalAvg ? `${totalAvg.toFixed(2)} / 5.0` : '- / 5.0';
+      document.getElementById('kpiOpinions').textContent = `${opinionCount}건`;
 
       if (!rows.length) {
-        document.getElementById('summaryTableWrap').innerHTML = '<div class="empty-msg">아직 제출된 응답이 없습니다.</div>';
+        document.getElementById('overviewWrap').innerHTML = '<div class="empty-msg">아직 제출된 응답이 없습니다.</div>';
         document.getElementById('memberTableWrap').innerHTML = '<div class="empty-msg">아직 제출된 응답이 없습니다.</div>';
-        document.getElementById('commentsWrap').innerHTML = '<div class="empty-msg">등록된 기타 의견이 없습니다.</div>';
         return;
       }
 
-      // 2. 사업별 평균 점수 표
-      const summaryRowsHtml = cfg.projects.map((p) => {
-        const qAvgs = cfg.questions.map((q) => {
-          const vals = rows.map((r) => Number(r[`${p.prefix}_${q.suffix}`]));
-          return calcAvg(vals);
-        });
-        const projAvg = calcAvg(qAvgs.filter((v) => v !== null));
-        const pct = projAvg ? (projAvg / 5) * 100 : 0;
+      // 2. 사업별 총괄표 (사업마다 위원 × 3문항)
+      document.getElementById('overviewWrap').innerHTML = cfg.projects.map((p) => {
+        const bodyRows = rows.map((row, idx) => {
+          const cells = QUESTIONS.map((q) => {
+            const t = getText(row, p.prefix, q.suffix);
+            if (!t) return '<td class="opinion muted">-</td>';
+            const cls = (dimNone && isNoOpinion(t)) ? 'opinion none-opinion' : 'opinion';
+            return `<td class="${cls}">${escapeHtml(t)}</td>`;
+          }).join('');
+          return `
+            <tr>
+              <td>${rows.length - idx}</td>
+              <td class="name-cell">${escapeHtml(row['소속_직위'])}<br /><strong>${escapeHtml(row['성명'])}</strong></td>
+              ${cells}
+            </tr>`;
+        }).join('');
 
         return `
-          <tr>
-            <td class="left"><strong>${p.title}</strong></td>
-            ${qAvgs.map((v) => `<td>${v ? v.toFixed(2) : '-'}</td>`).join('')}
-            <td>
-              <div class="score-bar-wrap">
-                <div class="score-bar"><div class="score-fill" style="width:${pct}%"></div></div>
-                <span class="badge-score">${projAvg ? projAvg.toFixed(2) : '-'}</span>
-              </div>
-            </td>
-          </tr>
-        `;
+          <div style="margin-bottom:28px;">
+            <h3 class="proj-title">${p.title}</h3>
+            <div class="table-wrap">
+              <table class="overview-table">
+                <thead>
+                  <tr>
+                    <th style="width:44px;">번호</th>
+                    <th>위원</th>
+                    ${QUESTIONS.map((q) => `<th>${q.short}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>${bodyRows}</tbody>
+              </table>
+            </div>
+          </div>`;
       }).join('');
-
-      document.getElementById('summaryTableWrap').innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th style="text-align:left;">사업명</th>
-              ${cfg.questions.map((q) => `<th>${q.short}</th>`).join('')}
-              <th>사업 평균</th>
-            </tr>
-          </thead>
-          <tbody>${summaryRowsHtml}</tbody>
-        </table>
-      `;
 
       // 3. 위원별 제출 목록
       const memberRowsHtml = rows.map((row, idx) => {
-        const scores = [];
-        let etcCount = 0;
+        let written = 0;
         cfg.projects.forEach((p) => {
-          cfg.questions.forEach((q) => {
-            const v = Number(row[`${p.prefix}_${q.suffix}`]);
-            if (v >= 1 && v <= 5) scores.push(v);
+          QUESTIONS.forEach((q) => {
+            if (!isNoOpinion(getText(row, p.prefix, q.suffix))) written++;
           });
-          if ((row[`${p.prefix}_5_기타의견`] || '').trim()) etcCount++;
         });
-        const mAvg = calcAvg(scores);
+        const total = cfg.projects.length * QUESTIONS.length;
 
         return `
           <tr>
             <td>${rows.length - idx}</td>
             <td>${escapeHtml(row['소속_직위'])}</td>
             <td><strong>${escapeHtml(row['성명'])}</strong></td>
-            <td><span class="badge-score">${mAvg ? mAvg.toFixed(2) : '-'}</span></td>
-            <td>${etcCount > 0 ? `${etcCount}건` : '-'}</td>
+            <td>${written} / ${total}</td>
             <td>${formatDate(row.created_at)}</td>
             <td><button class="btn btn-primary" style="padding:6px 12px; font-size:13px;" onclick="openDetail(${idx})">상세보기 / PDF</button></td>
-          </tr>
-        `;
+          </tr>`;
       }).join('');
 
       document.getElementById('memberTableWrap').innerHTML = `
@@ -732,35 +545,13 @@
               <th>번호</th>
               <th>소속 / 직위</th>
               <th>성명</th>
-              <th>평균 점수</th>
-              <th>기타 의견</th>
+              <th>작성한 의견 수</th>
               <th>제출 일시</th>
               <th>원본 의견서</th>
             </tr>
           </thead>
           <tbody>${memberRowsHtml}</tbody>
-        </table>
-      `;
-
-      // 4. 기타 의견 모아보기
-      const commentItems = [];
-      rows.forEach((row) => {
-        cfg.projects.forEach((p) => {
-          const text = (row[`${p.prefix}_5_기타의견`] || '').trim();
-          if (text) {
-            commentItems.push(`
-              <div class="comment-item">
-                <div class="comment-meta">[${p.title}] ${escapeHtml(row['소속_직위'])} · ${escapeHtml(row['성명'])} 위원</div>
-                <p class="comment-text">${escapeHtml(text)}</p>
-              </div>
-            `);
-          }
-        });
-      });
-
-      document.getElementById('commentsWrap').innerHTML = commentItems.length
-        ? commentItems.join('')
-        : '<div class="empty-msg">등록된 기타 의견이 없습니다.</div>';
+        </table>`;
     }
 
     // 위원별 상세 공문서 보기
@@ -769,30 +560,25 @@
       const row = currentRows[idx];
 
       const projBlocks = cfg.projects.map((p) => {
-        const qRows = cfg.questions.map((q) => {
-          const val = Number(row[`${p.prefix}_${q.suffix}`]);
+        const qBlocks = QUESTIONS.map((q) => {
+          const t = getText(row, p.prefix, q.suffix);
           return `
-            <div class="doc-q-row">
-              <span>${q.text}</span>
-              <strong style="color:#1e3a8a; white-space:nowrap;">${SCORE_TEXT[val] || '-'}</strong>
-            </div>
-          `;
+            <div class="doc-q-block">
+              <div class="doc-q-text">${q.text}</div>
+              <div class="doc-q-answer">${t ? escapeHtml(t) : '<span style="color:#94a3b8;">(작성 내용 없음)</span>'}</div>
+            </div>`;
         }).join('');
 
-        const etcText = (row[`${p.prefix}_5_기타의견`] || '').trim();
         return `
           <div class="doc-proj-box">
             <div class="doc-proj-header">${p.title}</div>
-            ${qRows}
-            <div class="doc-etc-row">
-              <strong>5. 기타 의견:</strong> ${etcText ? escapeHtml(etcText) : '<span style="color:#94a3b8;">(작성 내용 없음)</span>'}
-            </div>
-          </div>
-        `;
+            ${qBlocks}
+          </div>`;
       }).join('');
 
-      const sigHtml = row['서명']
-        ? `<img src="${row['서명']}" alt="위원 서명" class="doc-sig-img" />`
+      const sig = String(row['서명'] || '');
+      const sigHtml = sig.startsWith('data:image/png;base64,')
+        ? `<img src="${sig}" alt="위원 서명" class="doc-sig-img" />`
         : '<span style="color:#94a3b8;">(서명 없음)</span>';
 
       document.getElementById('detailContent').innerHTML = `
@@ -816,8 +602,7 @@
             <div style="font-size:18px; font-weight:800; margin-top:4px;">위원 성명 : ${escapeHtml(row['성명'])} (서명)</div>
           </div>
           <div>${sigHtml}</div>
-        </div>
-      `;
+        </div>`;
 
       document.getElementById('detailModal').classList.add('open');
     }
@@ -836,23 +621,26 @@
       const cfg = SURVEY_CONFIG[currentTab];
       const headers = ['제출일시', '소속_직위', '성명'];
       cfg.projects.forEach((p) => {
-        cfg.questions.forEach((q) => headers.push(`${p.prefix}_${q.suffix}`));
-        headers.push(`${p.prefix}_5_기타의견`);
+        QUESTIONS.forEach((q) => headers.push(`${p.prefix}_${q.suffix}`));
       });
 
-      const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      // 엑셀 수식 주입 방지: =,+,-,@ 로 시작하면 앞에 ' 를 붙입니다
+      const csvEscape = (v) => {
+        let s = String(v ?? '');
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return `"${s.replace(/"/g, '""')}"`;
+      };
       const lines = [headers.map(csvEscape).join(',')];
 
       currentRows.forEach((row) => {
         const line = [formatDate(row.created_at), row['소속_직위'], row['성명']];
         cfg.projects.forEach((p) => {
-          cfg.questions.forEach((q) => line.push(row[`${p.prefix}_${q.suffix}`] ?? ''));
-          line.push(row[`${p.prefix}_5_기타의견`] ?? '');
+          QUESTIONS.forEach((q) => line.push(row[`${p.prefix}_${q.suffix}`] ?? ''));
         });
         lines.push(line.map(csvEscape).join(','));
       });
 
-      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       const today = new Date().toISOString().slice(0, 10);
